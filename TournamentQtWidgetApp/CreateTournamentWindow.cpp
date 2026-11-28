@@ -10,6 +10,10 @@ CreateTournamentWindow::CreateTournamentWindow(QWidget *parent)
 	: QMainWindow(parent)
 {
 	ui.setupUi(this);
+	for (const Team& team : TeamStore::getTeams()) {
+		tournament.addTeam(team.getName());
+		ui.teamListSetup->addItem(QString::fromStdString(team.getName()));
+	}
 }
 
 CreateTournamentWindow::~CreateTournamentWindow()
@@ -50,6 +54,10 @@ void CreateTournamentWindow::on_addTeamButton_clicked()
 
 	if (added)
 	{
+		if (TeamStore::addTeam(name.toStdString()) && !TeamStore::save()) {
+			QMessageBox::critical(this, "Save Failed",
+				"The team was added for this session, but could not be saved to teams.txt.");
+		}
 		ui.teamListSetup->addItem(name);
 		ui.lineEdit->clear();
 		ui.lineEdit->setToolTip("");

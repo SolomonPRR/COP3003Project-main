@@ -4,6 +4,11 @@
 #include <iostream>
 #include <cmath>
 #include <stdexcept>
+#include <utility>
+#include <iomanip>
+#include <sstream>
+#include <QCoreApplication>
+#include <QFile>
 
 class Team {
 private:
@@ -12,19 +17,18 @@ private:
     bool eliminated = false;
 
 public:
-    Team(std::string newName) {
-        name = newName;
-    }
+    Team(std::string newName, int newWins = 0, int newLosses = 0)
+        : name(std::move(newName)), wins(newWins), losses(newLosses) {}
 
     std::string getName() const {
         return name;
     }
 
-    int getWins() {
+    int getWins() const {
         return wins;
     }
 
-    int getLosses() {
+    int getLosses() const {
         return losses;
     }
 
@@ -135,6 +139,108 @@ public:
         else if (team == 2) {
             t2Score += points;
         }
+    }
+};
+
+class TeamStore {
+private:
+    static std::vector<Team>& teams() {
+        static std::vector<Team> savedTeams;
+        return savedTeams;
+    }
+
+public:
+    static QString filePath() {
+        return QCoreApplication::applicationDirPath() + "/teams.txt";
+    }
+
+    static bool load() {
+        QFile file(filePath());
+        if (!file.exists()) {
+            teams().clear();
+            return true;
+        }
+        if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            return false;
+        }
+
+        std::istringstream input(file.readAll().toStdString());
+        std::vector<Team> loadedTeams;
+        std::string line;
+        while (std::getline(input, line)) {
+            if (line.empty()) {
+                continue;
+            }
+            std::istringstream record(line);
+            std::string name;
+            int wins = 0;
+            int losses = 0;
+            std::string extra;
+            if (!(record >> std::quoted(name) >> wins >> losses) ||
+                (record >> extra) || wins < 0 || losses < 0) {
+                return false;
+            }
+            loadedTeams.emplace_back(name, wins, losses);
+        }
+        teams().swap(loadedTeams);
+        return true;
+    }
+
+    static bool save() {
+        std::ostringstream output;
+        for (const Team& team : teams()) {
+            output << std::quoted(team.getName()) << '\t'
+                << team.getWins() << '\t' << team.getLosses() << '\n';
+        }
+
+        QFile file(filePath());
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) {
+            return false;
+        }
+        const QByteArray contents = QByteArray::fromStdString(output.str());
+        return file.write(contents) == contents.size() && file.flush();
+    }
+
+    static bool contains(const std::string& name) {
+        for (const Team& team : teams()) {
+            if (team.getName() == name) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static bool addTeam(const std::string& name) {
+        if (contains(name)) {
+            return false;
+        }
+        teams().emplace_back(name);
+        return true;
+    }
+
+    static const std::vector<Team>& getTeams() {
+        return teams();
+    }
+
+    static bool recordMatch(Match match) {
+        const std::string firstName = match.getTeam(1).getName();
+        const std::string secondName = match.getTeam(2).getName();
+        Team* first = nullptr;
+        Team* second = nullptr;
+        for (Team& team : teams()) {
+            if (team.getName() == firstName) {
+                first = &team;
+            }
+            if (team.getName() == secondName) {
+                second = &team;
+            }
+        }
+        if (first == nullptr || second == nullptr) {
+            return false;
+        }
+        first->tally(match.getResult(1), 0);
+        second->tally(match.getResult(2), 0);
+        return save();
     }
 };
 
