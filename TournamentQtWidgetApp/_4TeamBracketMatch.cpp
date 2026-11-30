@@ -48,7 +48,6 @@ void _4TeamBracketMatch::setTeams(const std::vector<Team>& teamList)
 
 void  _4TeamBracketMatch::on_calculate4MatchButton_clicked()
 {
-	// Implementaion logic used for  calculating the 4-team bracket match results 
 
 	if (tournamentFinished) {
 		return;
@@ -210,13 +209,7 @@ void  _4TeamBracketMatch::on_calculate4MatchButton_clicked()
 
 void  _4TeamBracketMatch::on_result4Button_clicked()
 {
-	/*auto* window = new MatchStandings(this);
 
-	window->setAttribute(Qt::WA_DeleteOnClose);
-	window->setWindowModality(Qt::ApplicationModal);
-	window->show();*/
-
-	//work in progress, still determining what it will actually show
 
 	if (!tournamentFinished) {
 		QMessageBox::warning(
@@ -246,7 +239,7 @@ void  _4TeamBracketMatch::on_result4Button_clicked()
 			results += " : "
 					+ QString::number(matches[i].getScore(2)) + "\n\n";
 		}
-	//ditto
+
 	Team winner = matches[2].getTeam(1);
 	if (matches[2].getResult(1) == "LOSS"){
 		winner = matches[2].getTeam(2);

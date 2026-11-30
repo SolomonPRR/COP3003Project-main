@@ -276,7 +276,7 @@ public:
         if (totalTeams != 4 && totalTeams != 8 && totalTeams != 16) {
             // Cancel the Tournament creation somehow or just terminate the program with an error message. Should never get to this point.
             //exit(1);
-            throw std::invalid_argument("Choose 4, 8, or 16 teams for the tournament.");
+            throw std::invalid_argument("Choose 4 or 8 teams for the tournament.");
         }
         else if (totalTeams == 4) {
             totalMatches = 3;
@@ -285,10 +285,6 @@ public:
         else if (totalTeams == 8) {
             totalMatches = 7;
             totalRounds = 3;
-        }
-        else if (totalTeams == 16) {
-            totalMatches = 15;
-            totalRounds = 4;
         }
     }
 
@@ -356,12 +352,7 @@ public:
 
     void nextRound() {
         // Each Team vs Team is considered a "Match", once all teams have played a match, the current "Round" ends, progressing until the end of the Tournament.
-        // Only 3 Tournament Sizes will be supported, 16, 8, and 4 Teams. Doing this any differently will require more work, and is currently outside of our scope.
-        // 16 Teams: 4 Rounds, 15 Matches
-            // Round 1: Team 1 vs Team 2, Team 3 vs Team 4, Team 5 vs Team 6, Team 7 vs Team 8, Team 9 vs Team 10, Team 11 vs Team 12, Team 13 vs Team 14, Team 15 vs Team 16
-            // Round 2: Team 1/2 vs Team 3/4, Team 5/6 vs Team 7/8, Team 9/10 vs Team 11/12, Team 13/14 vs Team 15/16
-            // Round 3: Team 1/2/3/4 vs Team 5/6/7/8, Team 9/10/11/12 vs Team 13/14/15/16
-            // Round 4: Team 1/2/3/4/5/6/7/8 vs Team 9/10/11/12/13/14/15/16
+        // Only 2 Tournament Sizes will be supported 8, and 4 Teams. Doing this any differently will require more work, and is currently outside of our scope.
         // 8 Teams: 3 Rounds, 7 Matches
             // Round 1: Team 1 vs Team 2, Team 3 vs Team 4, Team 5 vs Team 6, Team 7 vs Team 8
             // Round 2: Team 1/2 vs Team 3/4, Team 5/6 vs Team 7/8, Team 9/10 vs Team 11/12, Team 13/14 vs Team 15/16
@@ -370,7 +361,7 @@ public:
             // Round 1: Team 1 vs Team 2, Team 3 vs Team 4
             // Round 2: Team 1/2 vs Team 3/4
         if (round < totalRounds) {
-            round++; // Unfortunately, still a Placeholder.
+            round++; 
         }
         else {
             // Nothing for now.
