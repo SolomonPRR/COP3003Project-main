@@ -11,10 +11,10 @@ Compiled in Microsoft Visual Studio
 The program is complete. 
 
 Libraries include: 
-   <iostream>,  <iomanip>, <string>, <vector>
+   <iostream>,  <iomanip>, <string>, <vector>, <utility>, <stdexcept>, <sstream>, <cmath>
 
 GUI Libraries:
-   
+   <QMainWindow>, <QCoreApplication>, <QFile>, 
 
 Build/Run steps: 
     1.  Open the project on GitHub named Tournament Scoreboard.cpp
@@ -50,8 +50,6 @@ Tournament class:
 GUI: 
 The GUI: Incomplete
 
-So far, we have completed a 4-tournament program. 
-Linking 4 ui. Files to our main C++ code. 
 
 The GUI provides the general flow of the program, allowing users to team names, input points, and calculate the standings for their tournament. 
 
