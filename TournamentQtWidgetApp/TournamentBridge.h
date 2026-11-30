@@ -218,6 +218,22 @@ public:
         return true;
     }
 
+    static bool removeTeam(const std::string& name) {
+        for (auto it = teams().begin(); it != teams().end(); ++it) {
+            if (it->getName() == name) {
+                const auto index = it - teams().begin();
+                const Team removedTeam = *it;
+                teams().erase(it);
+                if (save()) {
+                    return true;
+                }
+                teams().insert(teams().begin() + index, removedTeam);
+                return false;
+            }
+        }
+        return false;
+    }
+
     static const std::vector<Team>& getTeams() {
         return teams();
     }

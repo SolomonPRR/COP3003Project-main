@@ -84,8 +84,15 @@ void CreateTournamentWindow::on_deleteTeamButton_clicked()
 
 		return;
 	}
-	tournament.removeTeam(ui.teamListSetup->item(row)->text().toStdString()	);
 
+	const std::string teamName = ui.teamListSetup->item(row)->text().toStdString();
+	if (!TeamStore::removeTeam(teamName)) {
+		QMessageBox::critical(this, "Delete Failed",
+			"Could not remove the team from teams.txt. The team is still available.");
+		return;
+	}
+
+	tournament.removeTeam(teamName);
 	delete ui.teamListSetup->takeItem(row);
 }
 
