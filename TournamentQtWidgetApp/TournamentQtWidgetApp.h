@@ -9,7 +9,6 @@ class TournamentQtWidgetApp : public QMainWindow
 
 public:
     TournamentQtWidgetApp(QWidget *parent = nullptr);
-    ~TournamentQtWidgetApp();
 
 private:
     Ui::TournamentQtWidgetAppClass ui;

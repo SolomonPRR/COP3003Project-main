@@ -129,6 +129,7 @@
     <QtMoc Include="MatchStandings.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="TournamentBracketWindow.h" />
     <ClInclude Include="TournamentBridge.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

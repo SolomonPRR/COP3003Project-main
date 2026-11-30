@@ -10,11 +10,10 @@ class CreateTournamentWindow : public QMainWindow
 
 public:
 	CreateTournamentWindow(QWidget *parent = nullptr);
-	~CreateTournamentWindow();
 
 private:
 	Ui::CreateTournamentWindowClass ui;
-	Tournament tournament{ 4, 3 }; // Instance of the Tournament class to manage the tournament logic.
+	Tournament tournament{ 4 }; // Instance of the Tournament class to manage the tournament logic.
 	int selectedTeamSize = 4; // Default team size is 4, can be changed to 8 if needed.
 
 // Responds to events from the UI and declares the functions

@@ -1,13 +1,10 @@
 #include "_4TeamBracketMatch.h"
-#include "CreateTournamentWindow.h"
-#include "ui__4TeamBracketMatch.h"
-#include "TournamentBridge.h"
 #include "MatchStandings.h"
 #include <QMessageBox>
 #include <QString>
 
 _4TeamBracketMatch::_4TeamBracketMatch(QWidget *parent)
-	: QMainWindow(parent)
+	: TournamentBracketWindow(parent)
 {
 	ui.setupUi(this);
 
@@ -19,9 +16,6 @@ _4TeamBracketMatch::_4TeamBracketMatch(QWidget *parent)
 	ui.match2Team2A->setReadOnly(true);
 	ui.matchWinnerA->setReadOnly(true);
 }
-
-_4TeamBracketMatch::~_4TeamBracketMatch()
-{}
 
 void _4TeamBracketMatch::setTeams(const std::vector<Team>& teamList)
 {

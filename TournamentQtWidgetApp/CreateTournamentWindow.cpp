@@ -1,9 +1,7 @@
  #include "CreateTournamentWindow.h"
-#include "TournamentBridge.h"
 #include "_4TeamBracketMatch.h"
 #include "_8TeamBracketMatch.h"
-#include <QInputDialog>
-#include <QLineEdit>
+#include "TournamentBracketWindow.h"
 #include <QMessageBox>
 
 CreateTournamentWindow::CreateTournamentWindow(QWidget *parent)
@@ -15,9 +13,6 @@ CreateTournamentWindow::CreateTournamentWindow(QWidget *parent)
 		ui.teamListSetup->addItem(QString::fromStdString(team.getName()));
 	}
 }
-
-CreateTournamentWindow::~CreateTournamentWindow()
-{}
 
 void CreateTournamentWindow::on_size4TournamentButton_clicked()
 {
@@ -108,19 +103,16 @@ void CreateTournamentWindow::on_startMatchButton_clicked()
 		return;
 	}
 
-	QMainWindow* window = nullptr;
+	TournamentBracketWindow* window = nullptr;
 
 	if (selectedTeamSize == 8) {
-		auto* bracket = new _8TeamBracketMatch(this);
-		bracket->setTeams(teams);
-		window = bracket;
+		window = new _8TeamBracketMatch(this);
 	}
 	else {
-		auto* bracket = new _4TeamBracketMatch(this);
-		bracket->setTeams(teams);
-		window = bracket;
+		window = new _4TeamBracketMatch(this);
 	}
 
+	window->setTeams(teams);
 	window->setAttribute(Qt::WA_DeleteOnClose);
 	window->setWindowModality(Qt::ApplicationModal);
 	window->show();

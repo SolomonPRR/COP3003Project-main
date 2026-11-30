@@ -18,9 +18,6 @@ TournamentQtWidgetApp::TournamentQtWidgetApp(QWidget *parent)
         this, &TournamentQtWidgetApp::on_viewTeamsButton_clicked);
 }
 
-TournamentQtWidgetApp::~TournamentQtWidgetApp()
-{}
-
 void TournamentQtWidgetApp::on_createTournamentButton_clicked()
 {
     auto* window = new CreateTournamentWindow(this);

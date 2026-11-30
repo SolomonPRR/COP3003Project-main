@@ -1,14 +1,10 @@
 #include "_8TeamBracketMatch.h"
 #include "MatchStandings.h"
-#include "CreateTournamentWindow.h"
-#include "ui__8TeamBracketMatch.h"
-#include "TournamentBridge.h"
 #include <QMessageBox>
 #include <QString>
-#include <algorithm>
 
 _8TeamBracketMatch::_8TeamBracketMatch(QWidget *parent)
-	: QMainWindow(parent)
+	: TournamentBracketWindow(parent)
 {
 	ui.setupUi(this);
 
@@ -27,9 +23,6 @@ _8TeamBracketMatch::_8TeamBracketMatch(QWidget *parent)
 	ui.match3Score2B->setEnabled(false);
 
 }
-
-_8TeamBracketMatch::~_8TeamBracketMatch()
-{}
 
 void _8TeamBracketMatch::setTeams(const std::vector<Team>& teamList)
 {

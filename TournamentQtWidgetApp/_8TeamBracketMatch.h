@@ -1,19 +1,16 @@
 #pragma once
 
-#include <QMainWindow>
+#include "TournamentBracketWindow.h"
 #include "ui__8TeamBracketMatch.h"
-#include "TournamentBridge.h"
-#include <vector>
 
-class _8TeamBracketMatch : public QMainWindow
+class _8TeamBracketMatch : public TournamentBracketWindow
 {
 	Q_OBJECT
 
 public:
 	_8TeamBracketMatch(QWidget *parent = nullptr);
-	~_8TeamBracketMatch();
 
-	void setTeams(const std::vector<Team>& teamList);
+	void setTeams(const std::vector<Team>& teamList) override;
 
 
 private:

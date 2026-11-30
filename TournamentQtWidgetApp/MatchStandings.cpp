@@ -8,9 +8,6 @@ MatchStandings::MatchStandings(QWidget *parent)
 	ui.setupUi(this);
 }
 
-MatchStandings::~MatchStandings()
-{}
-
 void MatchStandings::on_newMatchButton_clicked()
 {
 	auto* window = new CreateTournamentWindow(this);

@@ -1,8 +1,6 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <iostream>
-#include <cmath>
 #include <stdexcept>
 #include <utility>
 #include <iomanip>
@@ -10,11 +8,23 @@
 #include <QCoreApplication>
 #include <QFile>
 
+namespace tournament_detail {
+    // Searches any vector using a caller-supplied condition.
+    template <typename T, typename Predicate>
+    bool containsIf(const std::vector<T>& items, Predicate predicate) {
+        for (const T& item : items) {
+            if (predicate(item)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
 class Team {
 private:
     std::string name = " ";
-    int wins = 0, losses = 0, draws = 0, totalPoints = 0, winStreak = 0, wlr = 0; // Win/Loss Ratio between 100 and 0.
-    bool eliminated = false;
+    int wins = 0, losses = 0;
 
 public:
     Team(std::string newName, int newWins = 0, int newLosses = 0)
@@ -32,53 +42,12 @@ public:
         return losses;
     }
 
-    int getDraws() {
-        return draws;
-    }
-
-    int getPoints() {
-        return totalPoints;
-    }
-
-    int getStreak() {
-        return winStreak;
-    }
-
-    bool getEliminated() {
-        return eliminated;
-    }
-
-    void eliminate() {
-        eliminated = true;
-    }
-
-    void resetElimination() {
-        eliminated = false;
-    }
-
-    double getWLR() {
-        if (wins + losses == 0) {
-            wlr = 0;
-        }
-        else { // All just to make sure it rounds correctly. AI assistance was used here.
-            wlr = static_cast<int>(std::round(static_cast<double>(wins) * 100 / (wins + losses)));
-        }
-        return wlr;
-    }
-
-    void tally(std::string result, int points) {
-        totalPoints += points;
+    void tally(const std::string& result) {
         if (result == "WIN") {
             wins++;
-            winStreak++;
         }
         else if (result == "LOSS") {
             losses++;
-            winStreak = 0;
-        }
-        else {
-            draws++;
-            winStreak = 0;
         }
     }
 };
@@ -202,12 +171,9 @@ public:
     }
 
     static bool contains(const std::string& name) {
-        for (const Team& team : teams()) {
-            if (team.getName() == name) {
-                return true;
-            }
-        }
-        return false;
+        return tournament_detail::containsIf(teams(), [&name](const Team& team) {
+            return team.getName() == name;
+        });
     }
 
     static bool addTeam(const std::string& name) {
@@ -254,8 +220,8 @@ public:
         if (first == nullptr || second == nullptr) {
             return false;
         }
-        first->tally(match.getResult(1), 0);
-        second->tally(match.getResult(2), 0);
+        first->tally(match.getResult(1));
+        second->tally(match.getResult(2));
         return save();
     }
 };
@@ -263,41 +229,20 @@ public:
 class Tournament {
 private:
     std::vector<Team> teams;
-    int round = 1, match = 1, totalTeams, totalMatches, totalRounds;
 
 public:
-    Tournament(int totalTeams, int totalMatches) : totalTeams(totalTeams), totalMatches(totalMatches) {
-        // Put all teams into the teams vector, and set all to not eliminated. (Needs GUI Implementation for this)
-        // for (int i = 0; i < totalTeams; ++i) {
-        //    teams.push_back(Team( [Grab Info From GUI] ));
-        //    teams[i].resetElimination();
-        // }
-
+    explicit Tournament(int totalTeams) {
         if (totalTeams != 4 && totalTeams != 8 && totalTeams != 16) {
-            // Cancel the Tournament creation somehow or just terminate the program with an error message. Should never get to this point.
-            //exit(1);
             throw std::invalid_argument("Choose 4 or 8 teams for the tournament.");
-        }
-        else if (totalTeams == 4) {
-            totalMatches = 3;
-            totalRounds = 2;
-        }
-        else if (totalTeams == 8) {
-            totalMatches = 7;
-            totalRounds = 3;
         }
     }
 
-
     bool addTeam(const std::string& name)
     {
-        if (name.empty())
+        if (name.empty() || tournament_detail::containsIf(teams, [&name](const Team& team) {
+            return team.getName() == name;
+        })) {
             return false;
-
-        for (auto& team : teams)
-        {
-            if (team.getName() == name)
-                return false;
         }
 
         teams.push_back(Team(name));
@@ -309,36 +254,8 @@ public:
         teams.clear();
     }
 
-    int getTotalTeams() const {
-        return static_cast<int>(teams.size());
-    }
-
     const std::vector<Team>& getTeams() const {
         return teams;
-    }
-
-
-    // Not entirely sure what we'll be using this for, but I will leave it here.
-   /* void showTeams() {
-        if (teams.empty()) {
-            std::cout << "No teams have been added yet.\n";
-            return;
-        }
-        std::cout << "Teams in the tournament:\n";
-
-        for (int i = 0; i < teams.size(); ++i) {
-            std::cout << i + 1 << ". " << teams[i].getName() << "\n";
-        }
-    }*/
-
-    void nextMatch() {
-        if (match > totalMatches) {
-            // No more matches to be played.
-            return;
-        }
-        else {
-            match++; // Placeholder.
-        }
     }
 
     void removeTeam(const std::string& name) {
@@ -346,55 +263,6 @@ public:
             if (it->getName() == name) {
                 teams.erase(it);
                 return;
-            }
-        }
-    }
-
-    void nextRound() {
-        // Each Team vs Team is considered a "Match", once all teams have played a match, the current "Round" ends, progressing until the end of the Tournament.
-        // Only 2 Tournament Sizes will be supported 8, and 4 Teams. Doing this any differently will require more work, and is currently outside of our scope.
-        // 8 Teams: 3 Rounds, 7 Matches
-            // Round 1: Team 1 vs Team 2, Team 3 vs Team 4, Team 5 vs Team 6, Team 7 vs Team 8
-            // Round 2: Team 1/2 vs Team 3/4, Team 5/6 vs Team 7/8, Team 9/10 vs Team 11/12, Team 13/14 vs Team 15/16
-            // Round 3: Team 1/2/3/4 vs Team 5/6/7/8
-        // 4 Teams: 2 Rounds, 3 Matches
-            // Round 1: Team 1 vs Team 2, Team 3 vs Team 4
-            // Round 2: Team 1/2 vs Team 3/4
-        if (round < totalRounds) {
-            round++; 
-        }
-        else {
-            // Nothing for now.
-        }
-    }
-
-    // Will be called at the end of each Match.
-    void removeLoser(Match match) {
-        std::string Loser;
-
-        if (match.getResult(1) == "WIN") {
-            Loser = match.getTeam(2).getName();
-        }
-        else if (match.getResult(1) == "LOSE") {
-            Loser = match.getTeam(1).getName();
-        }
-        else
-        {
-            // Both Teams lose
-            for (std::vector<Team>::iterator it = teams.begin(); it != teams.end(); ++it) {
-                if (it->getName() == match.getTeam(1).getName() || it->getName() == match.getTeam(2).getName()) {
-                    std::cout << "Team " << it->getName() << " has been eliminated from the tournament.\n";
-                    it->eliminate();
-                }
-            }
-            return;
-        }
-
-        // Remove the team that lost from the team vector
-        for (std::vector<Team>::iterator it = teams.begin(); it != teams.end(); ++it) {
-            if (it->getName() == Loser) {
-                std::cout << "Team " << Loser << " has been eliminated from the tournament.\n";
-                it->eliminate();
             }
         }
     }
