@@ -333,7 +333,7 @@ void _8TeamBracketMatch::on_result8Button_clicked()
 	
 	window->setResults(results);
 	window->setAttribute(Qt::WA_DeleteOnClose);
-	window->setWindowModality(Qt::ApplicationModal);
+	window->setWindowModality(Qt::ApplicationModal); // blocks interaction with the main window until closed.
 	window->show();
 }
 

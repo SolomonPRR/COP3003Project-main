@@ -13,6 +13,7 @@ public:
 
 private:
     Ui::TournamentQtWidgetAppClass ui;
+// Responds to events from the UI and declares the functions
 private slots:
 	void on_createTournamentButton_clicked();
 	void on_viewTeamsButton_clicked();

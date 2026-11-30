@@ -26,7 +26,7 @@ private:
 	bool finalistsReady = false;
 	bool tournamentFinished = false;
 
-
+// Responds to events from the UI and declares the functions
 private slots:
 	void on_calculate8MatchButton_clicked();
 	void on_result8Button_clicked();

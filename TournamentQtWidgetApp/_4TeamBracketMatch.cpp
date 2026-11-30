@@ -45,7 +45,7 @@ void _4TeamBracketMatch::setTeams(const std::vector<Team>& teamList)
 
 }
 
-
+// class that owns specificed function. "::" is the scope resolution operator 
 void  _4TeamBracketMatch::on_calculate4MatchButton_clicked()
 {
 
@@ -248,6 +248,7 @@ void  _4TeamBracketMatch::on_result4Button_clicked()
 	results += "Winner: "
 		 + QString::fromStdString(winner.getName());
 	
+	// Creates a new MatchStandings window and displays results
 	auto* window = new MatchStandings(this);
 	
 	window->setResults(results);

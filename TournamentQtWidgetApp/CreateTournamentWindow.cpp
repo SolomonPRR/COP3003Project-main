@@ -21,30 +21,13 @@ CreateTournamentWindow::~CreateTournamentWindow()
 
 void CreateTournamentWindow::on_size4TournamentButton_clicked()
 {
-	// This is a bypass to the 4 team bracket match window. It will create a new instance of the window and show it.
-	// The intended function is to select the team size only, "Start Match" opens the bracket match window with the selected team size.
-	
-	/*auto* window = new _4TeamBracketMatch(this);
-
-	window->setAttribute(Qt::WA_DeleteOnClose);
-	window->setWindowModality(Qt::ApplicationModal);
-	window->show();*/
-
 	selectedTeamSize = 4;
 	ui.lineEdit->setFocus();
-
 
 }
 
 void CreateTournamentWindow::on_size8TournamentButton_clicked()
 {
-	// This is a bypass to the 8 team bracket match window. It will create a new instance of the window and show it.
-	/*auto* window = new _8TeamBracketMatch(this);
-
-	window->setAttribute(Qt::WA_DeleteOnClose);
-	window->setWindowModality(Qt::ApplicationModal);
-	window->show();*/
-
 	selectedTeamSize = 8;
 	ui.lineEdit->setFocus();
 
@@ -114,24 +97,6 @@ void CreateTournamentWindow::on_restartSetupButton_clicked()
 
 void CreateTournamentWindow::on_startMatchButton_clicked()
 {
-	// Opens the bracket match window with the selected team size 
-	// This button should be the only one that opens the bracket match window.
-
-	/*const auto& teams = tournament.getTeams();
-
-	if (teams.size() < 4) {
-		QMessageBox::warning(this, "Not Enough Teams", "Please add at least 4 teams to start the match.");
-		return;
-	}
-
-	auto* window = new _4TeamBracketMatch(this);
-
-	window->setTeams(teams);
-
-	window->setAttribute(Qt::WA_DeleteOnClose);
-	window->setWindowModality(Qt::ApplicationModal);
-	window->show();*/
-
 	const auto& teams = tournament.getTeams();
 
 	if (teams.size() < static_cast<std::size_t>(selectedTeamSize)) {
@@ -159,7 +124,5 @@ void CreateTournamentWindow::on_startMatchButton_clicked()
 	window->setAttribute(Qt::WA_DeleteOnClose);
 	window->setWindowModality(Qt::ApplicationModal);
 	window->show();
-
-
 
 }

@@ -17,6 +17,7 @@ private:
 	Tournament tournament{ 4, 3 }; // Instance of the Tournament class to manage the tournament logic.
 	int selectedTeamSize = 4; // Default team size is 4, can be changed to 8 if needed.
 
+// Responds to events from the UI and declares the functions
 private slots:
 	void on_addTeamButton_clicked();
 	void on_deleteTeamButton_clicked();
