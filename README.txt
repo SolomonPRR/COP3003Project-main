@@ -8,7 +8,7 @@ Project: A Tournament Scoreboard in C++
 Operating System: Windows 11 
 Compiled in Microsoft Visual Studio
 
-The program is not complete. 
+The program is complete. 
 
 Libraries include: 
    <iostream>,  <iomanip>, <string>, <vector>
