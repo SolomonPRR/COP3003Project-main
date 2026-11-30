@@ -219,7 +219,7 @@
      <string>8-Team Tournament</string>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_2">
+   <widget class="QSpinBox" name="match1Score2B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -295,7 +295,7 @@
      <enum>QFrame::Shadow::Raised</enum>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_4">
+   <widget class="QSpinBox" name="match1Score4B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -308,7 +308,7 @@
      <number>100</number>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_5">
+   <widget class="QSpinBox" name="match2Score1B">
     <property name="geometry">
      <rect>
       <x>330</x>
@@ -321,7 +321,7 @@
      <number>100</number>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_6">
+   <widget class="QSpinBox" name="match2Score2B">
     <property name="geometry">
      <rect>
       <x>330</x>
@@ -389,7 +389,7 @@
      <bool>true</bool>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox">
+   <widget class="QSpinBox" name="match1Score1B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -402,7 +402,7 @@
      <number>100</number>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_3">
+   <widget class="QSpinBox" name="match1Score3B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -480,7 +480,7 @@
      <bool>true</bool>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_7">
+   <widget class="QSpinBox" name="match2Score3B">
     <property name="geometry">
      <rect>
       <x>330</x>
@@ -556,7 +556,7 @@
      <enum>QFrame::Shadow::Raised</enum>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_8">
+   <widget class="QSpinBox" name="match1Score5B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -569,7 +569,7 @@
      <number>100</number>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_9">
+   <widget class="QSpinBox" name="match1Score6B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -658,7 +658,7 @@
      <bool>true</bool>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_10">
+   <widget class="QSpinBox" name="match2Score4B">
     <property name="geometry">
      <rect>
       <x>330</x>
@@ -734,7 +734,7 @@
      <enum>QFrame::Shadow::Raised</enum>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_11">
+   <widget class="QSpinBox" name="match1Score7B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -747,7 +747,7 @@
      <number>100</number>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_12">
+   <widget class="QSpinBox" name="match1Score8B">
     <property name="geometry">
      <rect>
       <x>50</x>
@@ -933,7 +933,7 @@
      <enum>QFrame::Shadow::Raised</enum>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_13">
+   <widget class="QSpinBox" name="match3Score1B">
     <property name="geometry">
      <rect>
       <x>540</x>
@@ -946,7 +946,7 @@
      <number>100</number>
     </property>
    </widget>
-   <widget class="QSpinBox" name="spinBox_14">
+   <widget class="QSpinBox" name="match3Score2B">
     <property name="geometry">
      <rect>
       <x>540</x>

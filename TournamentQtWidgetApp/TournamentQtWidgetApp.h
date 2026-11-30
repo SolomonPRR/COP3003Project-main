@@ -14,7 +14,11 @@ public:
 private:
     Ui::TournamentQtWidgetAppClass ui;
 private slots:
-    void on_createTournamentButton_clicked();
+	void on_createTournamentButton_clicked();
+	void on_viewTeamsButton_clicked();
 	void on_exitButton_clicked();
+
+protected:
+	void closeEvent(QCloseEvent* event) override;
 };
 

@@ -14,7 +14,8 @@ public:
 
 private:
 	Ui::CreateTournamentWindowClass ui;
-	Tournament tournament{4, 3}; // Instance of the Tournament class to manage the tournament logic.
+	Tournament tournament{ 4, 3 }; // Instance of the Tournament class to manage the tournament logic.
+	int selectedTeamSize = 4; // Default team size is 4, can be changed to 8 if needed.
 
 private slots:
 	void on_addTeamButton_clicked();

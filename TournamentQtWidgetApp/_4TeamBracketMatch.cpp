@@ -48,7 +48,6 @@ void _4TeamBracketMatch::setTeams(const std::vector<Team>& teamList)
 
 void  _4TeamBracketMatch::on_calculate4MatchButton_clicked()
 {
-	// Implementaion logic used for  calculating the 4-team bracket match results 
 
 	if (tournamentFinished) {
 		return;
@@ -125,6 +124,13 @@ void  _4TeamBracketMatch::on_calculate4MatchButton_clicked()
 		matches[1].addPoints(1, score3);
 		matches[1].addPoints(2, score4);
 
+		const bool firstRecordSaved = TeamStore::recordMatch(matches[0]);
+		const bool secondRecordSaved = TeamStore::recordMatch(matches[1]);
+		if (!firstRecordSaved || !secondRecordSaved) {
+			QMessageBox::critical(this, "Save Failed",
+				"Could not update team records in teams.txt.");
+		}
+
 		// Start with the first team from each match.
 		Team finalist1 = matches[0].getTeam(1);
 		Team finalist2 = matches[1].getTeam(1);
@@ -175,6 +181,11 @@ void  _4TeamBracketMatch::on_calculate4MatchButton_clicked()
 	matches[2].addPoints(1, finalScore1);
 	matches[2].addPoints(2, finalScore2);
 
+	if (!TeamStore::recordMatch(matches[2])) {
+		QMessageBox::critical(this, "Save Failed",
+			"Could not update team records in teams.txt.");
+	}
+
 	//determines who the winner is, most likely move to .h, for testing we implement here
 	Team winner = matches[2].getTeam(1);
 
@@ -198,13 +209,7 @@ void  _4TeamBracketMatch::on_calculate4MatchButton_clicked()
 
 void  _4TeamBracketMatch::on_result4Button_clicked()
 {
-	/*auto* window = new MatchStandings(this);
 
-	window->setAttribute(Qt::WA_DeleteOnClose);
-	window->setWindowModality(Qt::ApplicationModal);
-	window->show();*/
-
-	//work in progress, still determining what it will actually show
 
 	if (!tournamentFinished) {
 		QMessageBox::warning(
@@ -234,7 +239,7 @@ void  _4TeamBracketMatch::on_result4Button_clicked()
 			results += " : "
 					+ QString::number(matches[i].getScore(2)) + "\n\n";
 		}
-	//ditto
+
 	Team winner = matches[2].getTeam(1);
 	if (matches[2].getResult(1) == "LOSS"){
 		winner = matches[2].getTeam(2);
